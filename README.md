@@ -4,7 +4,7 @@
 
 ## 使用者需要注意
 
-配对正式 **Calcit / @calcit/procs 0.47.1**、Caps 0.1.1、Node 24、Yarn 4.18.0，模块使用正式 Reel 0.11.11、Respo 0.20.1、UI 0.16.7 和 JS FFI 0.2.26。传递 Router 0.12.19。升级后重装完整依赖图、重新生成 JS、重启并刷新，不混用旧 runtime。
+配对正式 **Calcit / @calcit/procs 0.49.0**、Caps 0.1.1、Node 24、Yarn 4.18.0，模块使用正式 Reel 0.11.11、Respo 0.20.1、UI 0.16.7 和 JS FFI 0.2.26。传递 Router 0.12.19。升级后重装完整依赖图、重新生成 JS、重启并刷新，不混用旧 runtime。
 
 弹幕内容、位置、播放进度、裁剪阈值及 `/videos/diandian.mov` 地址保持。仓库没有原视频，页面会显示媒体无法播放；不能把弹幕可见等同视频播放通过。原 footer/progress 没有在主页面挂载，本轮不增加界面功能。
 
@@ -33,7 +33,7 @@ node --test scripts/bullet-regression.test.mjs
 
 ## 前端部署
 
-设置 VITE_BASE_URL 控制 CDN 前缀。COS 只上传 dist/，精确正式 cos-upload-action v1.2.0 内置 HTML 引用及公开内容校验，不复制额外 verify 脚本。PR 沿用独立编号/run/attempt 前缀；原 `/web-assets/repo/Memkits/bullet-train` 目的地和 main-only rsync 保持，不迁移视频或后端。
+设置 VITE_BASE_URL 控制 CDN 前缀。COS 只上传 dist/，精确正式 cos-upload-action v1.3.0 内置 HTML 引用及公开内容校验，不复制额外 verify 脚本。PR 沿用独立编号/run/attempt 前缀；原 `/web-assets/repo/Memkits/bullet-train` 目的地和 main-only rsync 保持，不迁移视频或后端。
 
 模板：[respo-calcit-workflow](https://github.com/calcit-lang/respo-calcit-workflow)。
 
