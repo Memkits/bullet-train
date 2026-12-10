@@ -65,6 +65,10 @@
                 {} $ :style ui/row-middle
                 span $ {} (:inner-text "|开始/暂停")
                   :on-click $ fn (e d!)
+                    hint-fn $ Fn respo.schema/RespoEvent
+                      Fn Op (-> Unit) (:features :io :state)
+                      -> Unit
+                      :features :io :state
                     d! $ Op :toggle
                 space-x 8
                 div
@@ -72,6 +76,10 @@
                     :style $ {} (:width 200) (:height 32) (:background-color :white) (:padding "|0 8px") (:border-radius |4px)
                     :value |
                     :on-click $ fn (e d!)
+                      hint-fn $ Fn respo.schema/RespoEvent
+                        Fn Op (-> Unit) (:features :io :state)
+                        -> Unit
+                        :features :io :state :js-ffi
                       match (prompt-text "|弹幕内容")
                         (:some content)
                           do (reset-timer!)
@@ -80,6 +88,10 @@
                   <> "|发弹幕" $ {} $ :color |#aaa
               span $ {} (:inner-text "|重新开始")
                 :on-click $ fn (e d!)
+                  hint-fn $ Fn respo.schema/RespoEvent
+                    Fn Op (-> Unit) (:features :io :state)
+                    -> Unit
+                    :features :io :state
                   d! $ Op :restart
           :examples $ []
           :schema $ quote $ Fn (-> respo.schema/Component) (:features :state)
