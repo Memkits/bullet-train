@@ -254,8 +254,10 @@
                 clear-interval! @*auto-bullets
                 random-bullets!
                 start-tick!
-                hud! |ok~ |Ok
-              hud! |error build-errors
+                (js-cast hud! (Fn String String (-> Unit) (:features :io :js-ffi)))
+                  , |ok~ |Ok
+              (js-cast hud! (Fn String JsObject (-> Unit) (:features :io :js-ffi)))
+                , |error build-errors
             , &unit
           :examples $ []
           :schema $ quote $ Fn (-> Unit) (:features :io :js-ffi :state)
@@ -324,10 +326,7 @@
           :examples $ []
           :schema $ quote UnionDef
         'Store $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ defstruct Store
-            :states $ Map Tag Dynamic
-            :progress Number
-            :playing? Bool
+          :code $ quote $ defstruct Store (:states respo.schema/States) (:progress Number) (:playing? Bool)
             :bullets $ List app.schema/Bullet
           :examples $ []
           :schema $ quote StructDef
@@ -375,7 +374,7 @@
           :code $ quote $ defn updater (store op op-id op-time)
             match op
               (:states cursor data)
-                assoc store :states $ decode-map-as (update-state-tree store.:states cursor data) (Map Tag Dynamic)
+                assoc store :states $ respo.core/as-states-map $ update-state-tree store.:states cursor data
               (:hydrate-storage data) data
               (:tick data)
                 let

@@ -11,7 +11,7 @@ import { component_$q_, component_tree, render_node_value } from "../js-out/resp
 
 const t = c.init_tags(["progress", "playing?", "bullets", "content", "color", "rand", "states", "root", "data", "store", "base", "event", "children", "click", "toggle", "restart", "node"]);
 const field = (v, k) => c.option_$o_unwrap(c.get(v, k));
-const nth = (v, i) => c.option_$o_unwrap(c.nth(v, i));
+const nth = (v, i) => c.option_$o_unwrap(c.get(v, i));
 const apply = (v, name, ...args) => updater(v, c._PCT__$o__$o_(Op, c.init_tags([name])[name], ...args), "test", 0);
 
 test("tick advances progress and stops exactly at the video duration", () => {
@@ -72,7 +72,7 @@ function findClick(node, label) {
   }
   const children = c.get(node, t.children);
   if (c.option_$o_some_$q_(children)) {
-    for (const pair of c.option_$o_unwrap(children).toArray()) {
+    for (const pair of c.option_$o_unwrap(children)) {
       const child = field(pair, t.node);
       if (!c.option_$o_some_$q_(child)) continue;
       const found = findClick(render_node_value(c.option_$o_unwrap(child)), label);
