@@ -65,7 +65,7 @@
                 {} $ :style ui/row-middle
                 span $ {} (:inner-text "|开始/暂停")
                   :on-click $ fn (e d!)
-                    hint-fn $ Fn respo.schema/RespoEvent
+                    fn-type $ Fn respo.schema/RespoEvent
                       Fn Op (-> Unit) (:features :io :state)
                       -> Unit
                       :features :io :state
@@ -76,7 +76,7 @@
                     :style $ {} (:width 200) (:height 32) (:background-color :white) (:padding "|0 8px") (:border-radius |4px)
                     :value |
                     :on-click $ fn (e d!)
-                      hint-fn $ Fn respo.schema/RespoEvent
+                      fn-type $ Fn respo.schema/RespoEvent
                         Fn Op (-> Unit) (:features :io :state)
                         -> Unit
                         :features :io :state :js-ffi
@@ -88,7 +88,7 @@
                   <> "|发弹幕" $ {} $ :color |#aaa
               span $ {} (:inner-text "|重新开始")
                 :on-click $ fn (e d!)
-                  hint-fn $ Fn respo.schema/RespoEvent
+                  fn-type $ Fn respo.schema/RespoEvent
                     Fn Op (-> Unit) (:features :io :state)
                     -> Unit
                     :features :io :state

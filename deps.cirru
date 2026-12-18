@@ -1,5 +1,5 @@
 
-{} (:calcit-version |0.66.0)
+{} (:calcit-version |0.67.1)
   :version |0.0.6
   :dependencies $ {} (|Respo/reel.calcit |0.11.28)
     |Respo/respo-ui.calcit |0.16.22
