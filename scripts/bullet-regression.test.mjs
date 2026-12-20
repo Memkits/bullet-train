@@ -54,7 +54,18 @@ test("generated components render bullets, progress and the original video URL",
   assert.match(make_string(comp_bullet("fixture", "yellow")), /fixture/);
   assert.match(make_string(comp_progress(video_length / 2)), /width:50%/);
   const originalWindow = globalThis.window;
-  globalThis.window = { innerWidth: 1024, innerHeight: 768, devicePixelRatio: 1 };
+  globalThis.window = {
+    innerWidth: 1024,
+    innerHeight: 768,
+    devicePixelRatio: 1,
+    document: {},
+    onbeforeunload: null,
+    matchMedia: () => ({}),
+    addEventListener: () => {},
+    removeEventListener: () => {},
+    postMessage: () => {},
+    open: () => null,
+  };
   try {
     const next = apply(store, "bullet", "rendered", 0.5, "white");
     const html = make_string(comp_container(new_reel(next), () => {}));
