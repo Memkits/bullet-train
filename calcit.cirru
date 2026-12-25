@@ -3,19 +3,17 @@
   :about "|Machine-generated snapshot. Do not edit directly — changes will be overwritten. Use `calcit query` to inspect and `calcit edit`/`calcit tree` to modify. Run `calcit docs agents --contract` before mutations; use `--full` for first orientation or changed contract digest. Manual edits must follow format and schema conventions, then run `calcit edit format`."
   :package |app
   :entries $ {} $ :default
-    {} (:description |) (:init-fn 'app.main/main!) (:mode :js) (:reload-fn 'app.main/reload!) (:target :browser)
-      :feature-policy $ {}
-      :modules $ [] |respo.calcit/ |respo-ui.calcit/ |reel.calcit/
+    {} (:init-fn 'app.main/main!) (:reload-fn 'app.main/reload!) (:target :browser)
+      :modules $ []
       :type-slots $ {} $ :dispatch-op 'app.schema/Op
   :files $ {}
     'app.comp.container $ %{} 'FileEntry
       :defs $ {}
-        'comp-bullet $ %{} 'CodeEntry (:doc |)
+        'comp-bullet $ %{} 'CodeEntry
           :code $ quote $ defcomp comp-bullet (text color)
             <> text $ {} (:white-space :nowrap) (:font-size 26) (:writing-mode :vertical-lr) (:color color)
-          :examples $ []
           :schema $ quote $ Fn String String (-> respo.schema/Component)
-        'comp-container $ %{} 'CodeEntry (:doc |)
+        'comp-container $ %{} 'CodeEntry
           :code $ quote $ defcomp comp-container (reel on-control!)
             let
                 store $ :store reel
@@ -51,12 +49,11 @@
                 if dev?
                   Some $ comp-typed-reel (>> states :reel) reel ({}) on-control!
                   , None
-          :examples $ []
           :schema $ quote $ Fn (reel.typed/State Op app.schema/Store)
             Fn reel.typed/Control (-> Unit) (:features :io :state)
             -> respo.schema/Component
             :features :js-ffi :state
-        'comp-footer $ %{} 'CodeEntry (:doc |)
+        'comp-footer $ %{} 'CodeEntry
           :code $ quote $ defcomp comp-footer ()
             div
               {} $ :style $ .merge ui/row-parted
@@ -93,9 +90,8 @@
                     -> Unit
                     :features :io :state
                   d! $ Op :restart
-          :examples $ []
           :schema $ quote $ Fn (-> respo.schema/Component) (:features :state)
-        'comp-progress $ %{} 'CodeEntry (:doc |)
+        'comp-progress $ %{} 'CodeEntry
           :code $ quote $ defcomp comp-progress (progress)
             let
                 ratio $ / progress video-length
@@ -110,69 +106,58 @@
                       :bottom 8
                       :position :relative
                       :width $ str (* ratio 100) |%
-          :examples $ []
           :schema $ quote $ Fn Number (-> respo.schema/Component)
-        'prompt-text $ %{} 'CodeEntry (:doc |)
+        'prompt-text $ %{} 'CodeEntry
           :code $ quote $ defn prompt-text (message) (js-ffi.browser/prompt! message)
-          :examples $ []
           :schema $ quote $ Fn String
             -> $ Option String
             :features :js-ffi
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns app.comp.container
-          :require (respo-ui.core :as ui)
-            respo-ui.core :refer $ hsl
-            respo.core :refer $ defcomp defeffect <> >> div button textarea span input keyed-> keyed-element create-element
-            respo.comp.space :refer $ space-x
-            app.config :refer $ dev? video-length display-duration
-            app.timer :refer $ reset-timer!
-            app.schema :refer $ Op
-            js-ffi.browser :refer $ viewport-width viewport-height random
-            reel.comp.reel :refer $ comp-typed-reel
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns app.comp.container $ :require (respo-ui.core :as ui)
+          respo-ui.core :refer $ hsl
+          respo.core :refer $ defcomp defeffect <> >> div button textarea span input keyed-> keyed-element create-element
+          respo.comp.space :refer $ space-x
+          app.config :refer $ dev? video-length display-duration
+          app.timer :refer $ reset-timer!
+          app.schema :refer $ Op
+          js-ffi.browser :refer $ viewport-width viewport-height random
+          reel.comp.reel :refer $ comp-typed-reel
     'app.config $ %{} 'FileEntry
       :defs $ {}
-        'dev? $ %{} 'CodeEntry (:doc |)
+        'dev? $ %{} 'CodeEntry
           :code $ quote $ def dev?
             = |dev $ .unwrap-or (get-env |mode) |release
-          :examples $ []
           :schema $ quote Bool
-        'display-duration $ %{} 'CodeEntry (:doc |)
+        'display-duration $ %{} 'CodeEntry
           :code $ quote $ def display-duration (* 1000 20)
-          :examples $ []
           :schema $ quote Number
-        'site $ %{} 'CodeEntry (:doc |)
+        'site $ %{} 'CodeEntry
           :code $ quote $ def site
             {} $ :storage-key |bullet-train
-          :examples $ []
           :schema $ quote $ Map Tag String
-        'video-length $ %{} 'CodeEntry (:doc |)
+        'video-length $ %{} 'CodeEntry
           :code $ quote $ def video-length (* 1000 60 4)
-          :examples $ []
           :schema $ quote Number
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns app.config
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns app.config
     'app.main $ %{} 'FileEntry
       :defs $ {}
-        '*auto-bullets $ %{} 'CodeEntry (:doc |)
+        '*auto-bullets $ %{} 'CodeEntry
           :code $ quote $ defref *auto-bullets 0
-          :examples $ []
           :schema $ quote $ Ref Number
-        '*reel $ %{} 'CodeEntry (:doc |)
+        '*reel $ %{} 'CodeEntry
           :code $ quote $ defref *reel (typed/new-reel app.schema/store)
-          :examples $ []
           :schema $ quote $ Ref (typed/State schema/Op schema/Store)
-        '*ticking $ %{} 'CodeEntry (:doc |)
+        '*ticking $ %{} 'CodeEntry
           :code $ quote $ defref *ticking 0
-          :examples $ []
           :schema $ quote $ Ref Number
-        'dispatch! $ %{} 'CodeEntry (:doc |)
+        'dispatch! $ %{} 'CodeEntry
           :code $ quote $ defn dispatch! (op)
             when config/dev? $ println |Dispatch: op
             dispatch-resolved! op
             , &unit
-          :examples $ []
           :schema $ quote $ Fn schema/Op (-> Unit) (:features :io :state)
-        'dispatch-resolved! $ %{} 'CodeEntry (:doc |)
+        'dispatch-resolved! $ %{} 'CodeEntry
           :code $ quote $ defn dispatch-resolved! (op)
             reset! *reel $ match op
               (reel.typed/Control control) (typed/apply-control updater @*reel control)
@@ -180,9 +165,8 @@
                 typed/record-op updater @*reel action (generate-id!) (host/now-ms)
             render-app!
             , &unit
-          :examples $ []
           :schema $ quote $ Fn schema/ResolvedOp (-> Unit) (:features :io :js-ffi :state)
-        'main! $ %{} 'CodeEntry (:doc |)
+        'main! $ %{} 'CodeEntry
           :code $ quote $ defn main! ()
             println "|Running mode:" $ if config/dev? |dev |release
             render-app!
@@ -193,25 +177,21 @@
             start-tick!
             println "|App started."
             , &unit
-          :examples $ []
           :schema $ quote $ Fn (-> Unit) (:features :io :js-ffi :state)
-        'mount-target $ %{} 'CodeEntry (:doc |)
+        'mount-target $ %{} 'CodeEntry
           :code $ quote $ def mount-target
             .unwrap $ respo.ffi.browser/query-selector |.app
-          :examples $ []
           :schema $ quote respo.dom/DomElement
-        'on-control! $ %{} 'CodeEntry (:doc |)
+        'on-control! $ %{} 'CodeEntry
           :code $ quote $ defn on-control! (control) (dispatch-resolved! control)
-          :examples $ []
           :schema $ quote $ Fn typed/Control (-> Unit) (:features :io :state)
-        'persist-storage! $ %{} 'CodeEntry (:doc |)
+        'persist-storage! $ %{} 'CodeEntry
           :code $ quote $ defn persist-storage! ()
             storage-set!
               .unwrap $ get config/site :storage-key
               format-cirru-edn $ :store @*reel
-          :examples $ []
           :schema $ quote $ Fn (-> Unit) (:features :js-ffi :state)
-        'rand-content! $ %{} 'CodeEntry (:doc |)
+        'rand-content! $ %{} 'CodeEntry
           :code $ quote $ defn rand-content! ()
             let
                 size $ + 2 $ floor
@@ -222,9 +202,8 @@
                     > (random) 0.6
                     , "|呜" "|喵"
                 join-string |
-          :examples $ []
           :schema $ quote $ Fn (-> String)
-        'random-bullets! $ %{} 'CodeEntry (:doc |)
+        'random-bullets! $ %{} 'CodeEntry
           :code $ quote $ defn random-bullets! ()
             reset! *auto-bullets $ set-interval!
               fn ()
@@ -242,9 +221,8 @@
                 , &unit
               , 400
             , &unit
-          :examples $ []
           :schema $ quote $ Fn (-> Unit) (:features :io :state)
-        'reload! $ %{} 'CodeEntry (:doc |)
+        'reload! $ %{} 'CodeEntry
           :code $ quote $ defn reload! ()
             if (js-nullish? build-errors)
               do (clear-cache!)
@@ -259,24 +237,21 @@
               (js-cast hud! (Fn String JsObject (-> Unit) (:features :io :js-ffi)))
                 , |error build-errors
             , &unit
-          :examples $ []
           :schema $ quote $ Fn (-> Unit) (:features :io :js-ffi :state)
-        'render-app! $ %{} 'CodeEntry (:doc |)
+        'render-app! $ %{} 'CodeEntry
           :code $ quote $ defn render-app! ()
             render-with! mount-target
               fn () $ comp-container @*reel on-control!
               , dispatch!
-          :examples $ []
           :schema $ quote $ Fn (-> Unit) (:features :io :js-ffi :state)
-        'repeat! $ %{} 'CodeEntry (:doc |)
+        'repeat! $ %{} 'CodeEntry
           :code $ quote $ defn repeat! (duration callback)
             set-interval! callback $ * 1000 duration
-          :examples $ []
           :schema $ quote $ Fn Number
             Fn (-> Unit) (:features :state)
             -> Number
             :features :js-ffi
-        'start-tick! $ %{} 'CodeEntry (:doc |)
+        'start-tick! $ %{} 'CodeEntry
           :code $ quote $ defn start-tick! ()
             reset! *ticking $ set-timeout!
               fn ()
@@ -287,31 +262,28 @@
                 start-tick!
               , 20
             , &unit
-          :examples $ []
           :schema $ quote $ Fn (-> Unit) (:features :io :state)
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns app.main
-          :require
-            respo.core :refer $ render-with! clear-cache!
-            respo-ui.core :refer $ hsl
-            app.comp.container :refer $ comp-container
-            app.updater :refer $ updater
-            app.schema :as schema
-            reel.util :refer $ listen-devtools!
-            app.config :as config
-            |./calcit.build-errors :default build-errors
-            |bottom-tip :default hud!
-            app.timer :refer $ delta-time!
-            js-ffi.browser :refer $ query-selector add-event-listener! set-interval! set-timeout! clear-timeout! clear-interval! storage-set! random
-            reel.typed :as typed
-            js-ffi.shared :as host
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns app.main $ :require
+          respo.core :refer $ render-with! clear-cache!
+          respo-ui.core :refer $ hsl
+          app.comp.container :refer $ comp-container
+          app.updater :refer $ updater
+          app.schema :as schema
+          reel.util :refer $ listen-devtools!
+          app.config :as config
+          |./calcit.build-errors :default build-errors
+          |bottom-tip :default hud!
+          app.timer :refer $ delta-time!
+          js-ffi.browser :refer $ query-selector add-event-listener! set-interval! set-timeout! clear-timeout! clear-interval! storage-set! random
+          reel.typed :as typed
+          js-ffi.shared :as host
     'app.schema $ %{} 'FileEntry
       :defs $ {}
-        'Bullet $ %{} 'CodeEntry (:doc |)
+        'Bullet $ %{} 'CodeEntry
           :code $ quote $ defstruct Bullet (:progress Number) (:content String) (:rand Number) (:color String)
-          :examples $ []
           :schema $ quote StructDef
-        'Op $ %{} 'CodeEntry (:doc |)
+        'Op $ %{} 'CodeEntry
           :code $ quote $ defenum Op
             :states (List respo.schema/CoordKey) String
             :hydrate-storage app.schema/Store
@@ -319,58 +291,50 @@
             :toggle
             :restart
             :bullet String Number String
-          :examples $ []
           :schema $ quote EnumDef
-        'ResolvedOp $ %{} 'CodeEntry (:doc |)
+        'ResolvedOp $ %{} 'CodeEntry
           :code $ quote $ defunion ResolvedOp Op reel.typed/Control
-          :examples $ []
           :schema $ quote UnionDef
-        'Store $ %{} 'CodeEntry (:doc |)
+        'Store $ %{} 'CodeEntry
           :code $ quote $ defstruct Store (:states respo.schema/States) (:progress Number) (:playing? Bool)
             :bullets $ List app.schema/Bullet
-          :examples $ []
           :schema $ quote StructDef
-        'bullet $ %{} 'CodeEntry (:doc |)
+        'bullet $ %{} 'CodeEntry
           :code $ quote $ def bullet
             Bullet :progress 0 :content | :rand 1 :color |white
-          :examples $ []
           :schema $ quote Bullet
-        'store $ %{} 'CodeEntry (:doc |)
+        'store $ %{} 'CodeEntry
           :code $ quote $ def store
             Store :states
               {} $ :cursor $ []
               , :progress 0 :playing? true :bullets $ []
-          :examples $ []
           :schema $ quote Store
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns app.schema
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns app.schema
     'app.timer $ %{} 'FileEntry
       :defs $ {}
-        '*tracked-time $ %{} 'CodeEntry (:doc |)
+        '*tracked-time $ %{} 'CodeEntry
           :code $ quote $ defref *tracked-time (now-ms)
-          :examples $ []
           :schema $ quote $ Ref Number
-        'delta-time! $ %{} 'CodeEntry (:doc |)
+        'delta-time! $ %{} 'CodeEntry
           :code $ quote $ defn delta-time! ()
             let
                 now $ now-ms
                 delta $ - now @*tracked-time
               reset! *tracked-time now
               , delta
-          :examples $ []
           :schema $ quote $ Fn (-> Number) (:features :state)
-        'reset-timer! $ %{} 'CodeEntry (:doc |)
+        'reset-timer! $ %{} 'CodeEntry
           :code $ quote $ defn reset-timer! ()
             reset! *tracked-time $ now-ms
             , &unit
-          :examples $ []
           :schema $ quote $ Fn (-> Unit) (:features :state)
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns app.timer
-          :require $ js-ffi.shared :refer $ now-ms
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns app.timer $ :require
+          js-ffi.shared :refer $ now-ms
     'app.updater $ %{} 'FileEntry
       :defs $ {} $ 'updater
-        %{} 'CodeEntry (:doc |)
+        %{} 'CodeEntry
           :code $ quote $ defn updater (store op op-id op-time)
             match op
               (:states cursor data)
@@ -393,11 +357,9 @@
                       slice items0 600
                       , items0
                   assoc store :bullets $ conj items $ app.schema/Bullet :progress store.:progress :content content :rand rand :color color
-          :examples $ []
           :schema $ quote $ Fn schema/Store schema/Op String Number (-> schema/Store)
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns app.updater
-          :require
-            respo.cursor :refer $ update-state-tree
-            app.schema :as schema
-            app.config :as config
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns app.updater $ :require
+          respo.cursor :refer $ update-state-tree
+          app.schema :as schema
+          app.config :as config

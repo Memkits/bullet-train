@@ -2,6 +2,8 @@
 
 可回复弹幕的原型，目前主页面自动生成彩色弹幕。
 
+源码在线浏览：<a href="https://repo.calcit-lang.org/calcit-viewer/?repo=Memkits/bullet-train" target="_blank" rel="noopener noreferrer">Calcit Viewer</a>
+
 ## 使用者需要注意
 
 配对正式 **Calcit / @calcit/procs 0.61.0**、Caps 0.1.2、Node 24、Yarn 4.18.0，模块使用正式 Reel 0.11.17、Respo 0.20.7、UI 0.16.12 和 JS FFI 0.2.34。传递 Router 0.12.24。升级后重装完整依赖图、重新生成 JS、重启并刷新，不混用旧 runtime。
