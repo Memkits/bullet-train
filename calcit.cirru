@@ -12,7 +12,7 @@
         'comp-bullet $ %{} 'CodeEntry
           :code $ quote $ defcomp comp-bullet (text color)
             <> text $ {} (:white-space :nowrap) (:font-size 26) (:writing-mode :vertical-lr) (:color color)
-          :schema $ quote $ Fn String String (-> respo.schema/Component)
+          :schema $ quote $ Fn String String (-> respo.schema/Component) (:features :io :state)
         'comp-container $ %{} 'CodeEntry
           :code $ quote $ defcomp comp-container (reel on-control!)
             let
@@ -52,7 +52,7 @@
           :schema $ quote $ Fn (reel.typed/State Op app.schema/Store)
             Fn reel.typed/Control (-> Unit) (:features :io :state)
             -> respo.schema/Component
-            :features :js-ffi :state
+            :features :io :js-ffi :state
         'comp-footer $ %{} 'CodeEntry
           :code $ quote $ defcomp comp-footer ()
             div
@@ -90,7 +90,7 @@
                     -> Unit
                     :features :io :state
                   d! $ Op :restart
-          :schema $ quote $ Fn (-> respo.schema/Component) (:features :state)
+          :schema $ quote $ Fn (-> respo.schema/Component) (:features :io :state)
         'comp-progress $ %{} 'CodeEntry
           :code $ quote $ defcomp comp-progress (progress)
             let
@@ -106,7 +106,7 @@
                       :bottom 8
                       :position :relative
                       :width $ str (* ratio 100) |%
-          :schema $ quote $ Fn Number (-> respo.schema/Component)
+          :schema $ quote $ Fn Number (-> respo.schema/Component) (:features :io :state)
         'prompt-text $ %{} 'CodeEntry
           :code $ quote $ defn prompt-text (message) (js-ffi.browser/prompt! message)
           :schema $ quote $ Fn String
